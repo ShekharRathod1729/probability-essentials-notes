@@ -70,12 +70,51 @@
 %====================================================================================================
 
 \begin{problem}
-  Donated blood is screened for AIDS. Suppose the test has 99% accuracy, and that one in ten thousand people in your age group are HIV positive. The test has 5% false positive rating as well. Suppose the test screens you as positive. What is the probability you have AIDS? Is it 99%? (\textit{Hint}: 99% refers to $P$(test positive | you have AIDS). You want to find $P$(you have AIDS | test is positive).)
+  Donated blood is screened for AIDS. Suppose the test has 99\% accuracy, and that one in ten thousand people in your age group are HIV positive. The test has 5\% false positive rating as well. Suppose the test screens you as positive. What is the probability you have AIDS? Is it 99\%? (\textit{Hint}: 99\% refers to $P$(test positive | you have AIDS). You want to find $P$(you have AIDS | test is positive).)
 \end{problem}
 
 \begin{solution}
   Let $A$ denote the event that you have AIDS, and $T$ denote the event that the test is positive. Then, $P(A) = \frac{1}{10000}$, $P(T | A) = \frac{99}{100}$, and $P(T | A^c) = \frac{5}{100}$. We want to find $P(A | T)$. By Bayes' Theorem, $P(A | T) = \frac{P(T | A) P(A)}{P(T)}$, and by Problem 5,
   \[ P(A | T) = \frac{P(T | A) P(A)}{P(T | A) P(A) + P(T | A^c) P(A^c)} = \frac{0.99 \cdot 0.0001}{0.99 \cdot 0.0001 + 0.05 \cdot 0.9999} \approx 0.00198. \]
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Let $(A_n)_{n \geq 1} \in \A$ and $(B_n)_{n \geq 1} \in \A$ and $A_n \to A$ and $B_n \to B$, with $P(B) > 0$ and $P(B_n) > 0$, all $n$. Show that
+  \begin{enumerate}
+    \item $\lim_{n \to \infty} P(A_n | B) = P(A | B).$
+    \item $\lim_{n \to \infty} P(A | B_n) = P(A | B).$
+    \item $\lim_{n \to \infty} P(A_n | B_n) = P(A | B).$
+  \end{enumerate}
+\end{problem}
+
+\begin{solution}
+  \begin{enumerate}
+    
+    \item We first show that if $A_n \to A$, then $A_n \cap B \to A \cap B$. Since $A_n \to A$, for all $\omega \in \Omega$, we have $\lim_{n \to \infty} 1_{A_n}(\omega) = 1_{A}(\omega)$. Fix $\omega$. Then, for every $\epsilon > 0$, there exists some $n \in \N$ such that $|1_{A_n}(\omega) - 1_{A}(\omega)| < \epsilon$ for all $n \geq N$. Take $\epsilon = 0.5$. Since $1_{A_n}$ and $1_{A}$ can only take the values $0$ or $1$, $|1_{A_n}(\omega) - 1_{A}(\omega)| < 0.5$ is possible only if $1_{A_n}(\omega) = 1_A(\omega)$. Hence, for a large enough $n$, $1_{A_n}(\omega) = 1_A(\omega)$. Equivalently, for a large enough $n$, $\omega \in A_n$ if and only if $\omega \in A$. 
+    
+    Now, suppose $\omega \in A$ and $\omega \in B$. Then, $\omega \in A \cap B$, and so $1_{A \cap B}(\omega) = 1$. Also, for a large enough $n$, $\omega \in A_n$ since $\omega \in A$, and so $\omega \in A_n \cap B$, i.e., $1_{A_n \cap B}(\omega) = 1$ for large enough $n$, and so $A_n \cap B \to A \cap B$. It can be similarly shown for the other cases $(\omega \in A, \omega \not\in B; \omega \not\in A, \omega \in B; \omega \not\in A, \omega \not \in B)$ that $A_n \cap B \to A \cap B$.
+    
+    Since $A_n \cap B \to A \cap B$, by Theorem 2.4 we obtain that $P(A_n \cap B) \to P(A \cap B)$. Therefore, 
+    $$ \lim_{n \to \infty} \frac{P(A_n \cap B)}{P(B)} = \frac{P(A \cap B)}{P(B)},$$ that is, $\lim_{n \to \infty} P(A_n | B) = P(A|B)$.
+
+    \item Since $B_n \to B$, we have that $A \cap B_n \to A \cap B$, as shown above. Hence, $P(A \cap B_n) \to P(A \cap B)$ and $P(B_n) \to P(B)$, and so
+    
+    $$ \lim_{n \to \infty} \frac{P(A \cap B_n)}{P(B_n)} = \frac{P(A \cap B)}{P(B)}, $$
+
+    i.e., $P(A | B_n) \to P(A | B)$.
+
+    \item We first show that $A_n \cap B_n \to A \cap B$. 
+    
+    Consider the case where $\omega \in A$ and $\omega \in B$. Since $A_n \to A$ and $B_n \to B$, for $n$ large enough, $\omega \in A_n$ and $\omega \in B_n$, i.e., for $n$ large enough, $\omega \in A_n \cap B_n$, and so $1_{A_n \cap B_n} (\omega) \to 1 = 1_{A \cap B}$. Hence, $A_n \cap B_n \to A \cap B$. 
+
+    Similarly, we can show for the other cases $(\omega \in A, \omega \not\in B; \omega \not\in A, \omega \in B; \omega \not\in A, \omega \not \in B)$ that $A_n \cap B_n \to A \cap B$, and so $P(A_n \cap B_n) \to P(A \cap B)$. Also, $P(B_n) \to P(B)$. Hence, 
+
+    $$ \lim_{n \to \infty} \frac{P(A_n \cap B_n)}{P(B_n)} = \frac{P(A \cap B)}{P(B)},$$
+
+    i.e., $\lim_{n \to \infty} P(A_n|B_n) = P(A | B)$.
+  \end{enumerate}
 \end{solution}
 
 %====================================================================================================
@@ -87,4 +126,91 @@
 \end{problem}
 
 \begin{solution}
+  (a) Let $C_1$ denote the even that the first coin shows a head, $C_2$ the event that the second coin shows a head, and $B$ the event that both coins show head. Then, $C_1 = \{ HH, HT \}, C_2 = \{ HH, TH \}$, and $B = \{ HH \}$. Now, $P(B | C_1) = P(B \cap C_1) / P(C_1) = P(\{ HH \}) / P(C_1) = P(C_1 \cap C_2) / P(C_1)$. Since the two coin tosses are independent, $P(C_1 \cap C_2) = P(C_1)P(C_2)$ and so $P(B | C_1) = P(C_1)P(C_2) / P(C_1) = 1/2$.
+
+  (b) $P(B | C_1 \cup C_2) = P(C_1 \cap C_2 | C_1 \cup C_2) = P((C_1 \cap C_2) \cap (C_1 \cup C_2)) / P(C_1 \cup C_2) = P(C_1 \cap C_2) / P(C_1 \cup C_2)$. Since $P(C_1 \cap C_2) = \frac{1}{4}$ and $P(C_1 \cup C_2) = P(C_1) + P(C_2) - P(C_1 \cap C_2) = \frac{3}{4}$, we get that $P(B | C_1 \cup C_2) = \frac{1}{3}$.
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Suppose $A, B, C$ are independent events and $P(A \cap B) \neq 0$. Show $P(C | A \cap B) = P(C)$. 
+\end{problem}
+
+\begin{solution}
+  Since $A, B, C$ are independent, $P(A \cap B \cap C) = P(A)P(B)P(C)$ and $P(A \cap B) = P(A)P(B)$. Hence, 
+  $$ P(C | A \cap B) = \frac{P(C \cap A \cap B)}{P(A \cap B)} = P(C),$$
+  as desired.
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  A box has $r$ red and $b$ black balls. A ball is chosen at random from the box (so that each ball is equally likely to be chosen), and then a second ball is drawn at random from the remaining balls in the box. Find the probabilities that
+
+  a) Both balls are red
+
+  b) The first ball is red and the second is black
+\end{problem}
+
+\begin{solution}
+  a) There are $r + b$ total balls. Since each ball is equally likely to be chosen, the probability that a particular ball is chosen is $\frac{1}{r + b}$. Let $R_1$ denote the event that the first ball drawn is red, $R_2$ the event that the second ball drawn is red. Then, $R_1 \cap R_2$ is the event that both balls drawn are red, and $P(R_1 \cap R_2) = P(R_2 \cap R_1) = P(R_2 | R_1) P(R_1)$. Now, $P(R_1) = \frac{r}{r + b}$. Given that the first ball drawn is red, there are $r - 1$ red balls remaining in the box and $r + b - 1$ total balls remaining, and so $P(R_2 | R_1) = \frac{r - 1}{r + b - 1}$. Therefore, $P(R_1 \cap R_2) = \frac{r}{r + b} \cdot \frac{r - 1}{r + b - 1} = \frac{r(r - 1)}{(r + b)(r + b - 1)}$. \\
+
+  b) Let $B_2$ denote the probability that the second ball drawn is black. Then, we wish to calculate $P(R_1 \cap B_2) = P(B_2 \cap R_1) = P(B_2 | R_1) P(R_1)$. Given that the first ball drawn is red, there are $b$ black balls in the box and $r + b - 1$ total balls. Hence, $P(B_2 | R_1) = \frac{b}{ r + b - 1}$ and so $P(R_1 \cap B_2) = \frac{r}{ r + b} \cdot \frac{b}{r + b - 1} = \frac{rb}{(r + b)(r + b - 1)}$
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  (Polya's Urn) An urn contains $r$ red balls and $b$ blue balls. A ball is chosen at random from the urn, its color is noted, and it is returned together with $d$ more balls of the same color. This is repeated indefinitely. What is the probability that
+
+  a) The second ball drawn is blue?
+
+  b) The first ball drawn is blue given that the second ball drawn is blue?
+\end{problem}
+
+\begin{solution}
+  a) Let $B_i$ denote the event that the $i$-th ball chosen is blue and $R_i$ denote the event that the $i$-th ball chosen is red. By the Partition Equation, we may write $P(B_2) = P(B_2 | B_1)P(B_1) + P(B_2 | R_1)P(R_1)$, since the first choice either gives a red ball or a blue ball. $P(B_1) = \frac{b}{r + b}$ and $P(R_1) = \frac{r}{r + b}$. If the first ball is blue, then it is returned together with $d$ more blue balls and so the number of blue balls in the urn is $b + d$; if the first ball is red, then the number of blue balls in the urn remains $b$. In either case, the number of balls after the first draw is $r + b + d$. Hence, $P(B_2 | B_1) = \frac{b + d}{r + b + d}$ and $P(B_2 | R_1) = \frac{b}{r + b + d}$, and so 
+  \[ P(B_2) = \frac{(b + d)b}{(r + b)(r + b + d)} + \frac{br}{(r + b)(r + b + d)} = \frac{b}{r + b}.\] \\
+
+  b) By Bayes' Theorem, 
+  \[P(B_1 | B_2) = \frac{P(B_2 | B_1) P(B_1)}{P(B_2)}. \]
+  Hence, 
+  \[P(B_1 | B_2) = \frac{\frac{b + d}{r + b + d} \cdot \frac{b}{r + b}}{\frac{b}{r + b}} = \frac{b + d}{r + b + d}.\]
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Consider the framework of Exercise 3.11. Let $B_n$ denote the event that the $n$th ball drawn is blue. Show that $P(B_n) = P(B_1)$ for all $n \geq 1$.
+\end{problem}
+
+\begin{solution}
+  
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Consider the framework of Exercise 3.11. Find the probability that the first ball is blue given that the $n$ subsequent drawn balls are all blue. Find the limit of this probability as $n$ tends to $\infty$. 
+\end{problem}
+
+\begin{solution}
+  
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  An insurance company insures an equal number of male and female drivers. In any given year the probability that a male driver has an accident involving a claim is $\alpha$, independently of other years. The analogous probability for females is $\beta$. Assume the insurance company selects a driver at random. 
+
+  a) What is the probability the selected driver will make a claim this year?
+
+  b) What is the probability the selected driver makes a claim in two consecutive years?
+\end{problem}
+
+\begin{solution}
+  a) Since the insurance company insures an equal number of male and female drivers, the probability that the selected driver is male, $P(\text{male})$, is $\frac{1}{2}$, and same for $P(\text{female})$. Thus, $P(\text{claim}) = P(\text{claim} | \text{male})P(\text{male}) + P(\text{claim} | \text{female})P(\text{female}) = \alpha \cdot \frac{1}{2} + \beta \cdot \frac{1}{2} = \frac{\alpha + \beta}{2}.$ \\
+
+  b) 
 \end{solution}
