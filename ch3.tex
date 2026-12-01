@@ -210,7 +210,56 @@
 \end{problem}
 
 \begin{solution}
-  a) Since the insurance company insures an equal number of male and female drivers, the probability that the selected driver is male, $P(\text{male})$, is $\frac{1}{2}$, and same for $P(\text{female})$. Thus, $P(\text{claim}) = P(\text{claim} | \text{male})P(\text{male}) + P(\text{claim} | \text{female})P(\text{female}) = \alpha \cdot \frac{1}{2} + \beta \cdot \frac{1}{2} = \frac{\alpha + \beta}{2}.$ \\
+  a) Since the insurance company insures an equal number of male and female drivers, the probability that the selected driver is male, $P(\text{male})$, is $\frac{1}{2}$, and same for $P(\text{female})$. By the Partition Equation, $P(\text{claim}) = P(\text{claim} | \text{male})P(\text{male}) + P(\text{claim} | \text{female})P(\text{female}) = \alpha \cdot \frac{1}{2} + \beta \cdot \frac{1}{2} = \frac{\alpha + \beta}{2}.$ \\
 
-  b) 
+  b) Let $C$ denote the event that the selected driver makes a claim in two consecutive years. By the Partition Equation, $P(C) = P(C | \text{male}) P(\text{male}) + P(C | \text{female}) P(\text{female})$. $P(C | \text{male}) = \alpha \cdot \alpha = \alpha^2$ and similarly $P(C | \text{male}) = \beta^2$. Therefore, $P(C) = \alpha^2 \cdot \frac{1}{2} + \beta^2 \cdot \frac{1}{2} = \frac{\alpha^2 + \beta^2}{2}$.
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Consider the framework of Problem 14 and let $A_1, A_2$ be the events that a randomly chosen driver makes a claim in each of the first and second years, respectively. Show that $P(A_2 | A_1) \geq P(A_1)$.
+\end{problem}
+
+\begin{solution}
+  \[P(A_2 | A_1) = \frac{P(A_2 \cap A_1)}{P(A_1)} = \frac{\frac{\alpha^2 + \beta^2}{2}}{\frac{\alpha + \beta}{2}} = \frac{\alpha^2 + \beta^2}{\alpha + \beta}\]
+  and so 
+  \[ P(A_2 | A_1) - P(A_1) = \frac{\alpha^2 + \beta^2}{\alpha + \beta} - \frac{\alpha + \beta}{2} = \frac{(\alpha - \beta)^2}{2} \geq 0. \]
+
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Consider the framework of Problem 14 and find the probability that a claimant is female.
+\end{problem}
+
+\begin{solution}
+  
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Let $A_1, A_2, ..., A_n$ be independent events. Show that the probability that none of the $A_1, ..., A_n$ occur is less than or equal to $\exp(-\sum_{i=1}^n P(A_i))$.
+\end{problem}
+
+\begin{solution}
+  
+\end{solution}
+
+%====================================================================================================
+
+\begin{problem}
+  Let $A, B$ be events with $P(A) > 0$. Show $P(A \cap B | A \cup B) \leq P(A \cap B | A)$.
+\end{problem}
+
+\begin{solution}
+  We have, 
+  \[ P(A \cap B | A \cup B) = \frac{P((A \cap B) \cap (A \cup B))}{P(A \cup B)} = \frac{P(A \cap B)}{P(A \cup B)} \]
+  and since $A \sub A \cup B$, we have $P(A) \leq P(A \cup B)$. Therefore, 
+  \[ \frac{P(A \cap B)}{P(A \cup B)} \leq \frac{P(A \cap B)}{P(A)}. \]
+  Also, 
+  \[ P(A \cap B | A) = \frac{P((A \cap B) \cap A)}{P(A)} = \frac{P(A \cap B)}{P(A)}, \]
+  as desired.
 \end{solution}
