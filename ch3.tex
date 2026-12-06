@@ -196,7 +196,22 @@
 \end{problem}
 
 \begin{solution}
-  
+  \[ P(B_1 | B_2 \cap ... \cap B_{n + 1}) = \frac{P(B_1 \cap ... \cap B_{n + 1})}{P(B_2 \cap ... \cap B_{n + 1})}\]
+  \begin{align*}
+    P(B_1 \cap ... \cap B_{n + 1}) 
+    &= P(B_1) P(B_2 | B_1) P(B_3 | B_1 \cap B_2) ... P(B_{n + 1} | B_1 \cap ... \cap B_n) \\
+    &= \frac{b}{r + b} \cdot \frac{b + d}{r + b + d} \cdot \frac{b + 2d}{r + b + 2d} \cdot ... \cdot \frac{b + nd}{r + b + nd}  
+  \end{align*}
+  \begin{align*}
+    P(B_2 \cap ... \cap B_{n + 1})
+    &= P(B_2)P(B_3 | B_2) ... P(B_{n + 1} | B_2 \cap ... \cap B_{n + 1}) \\
+    &= \frac{b}{r + b} \cdot \frac{b + d}{r + b + d} \cdot ... \cdot \frac{b + (n - 1)d}{r + b + (n - 1)d}
+  \end{align*}
+  Hence, 
+  \[ P(B_1 | B_2 \cap ... \cap B_{n + 1}) = \frac{b + nd}{r + b + nd}.\]
+
+  As $n \to \infty$,  \[ P(B_1 | B_2 \cap ... \cap B_{n + 1}) \to 1.\]
+
 \end{solution}
 
 %====================================================================================================
@@ -245,7 +260,9 @@
 \end{problem}
 
 \begin{solution}
-  
+  For any real number $x$, $1 - x \leq e^{-x}$. Hence, for all $i = 1, ..., n$, we have $1 - P(A_i) \leq e^{-P(A_i)}$. The probability that none of the $A_1, ..., A_n$ occur is given by $\prod_{i = 1}^{n} (1 - P(A_i))$ and so 
+  \[ \prod_{i = 1}^{n} (1 - P(A_i)) \leq \prod_{i = 1}^{n} e^{-P(A_i)} = e^{-\sum_{i = 1}^n P(A_i)}, \]
+  as desired. 
 \end{solution}
 
 %====================================================================================================
